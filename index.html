@@ -17,7 +17,7 @@ header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:cen
 @media(min-width:801px){aside{position:sticky;top:8px;align-self:start;max-height:calc(100vh - 16px);overflow:auto}aside>*{flex-shrink:0}}@media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pick.scroll{max-height:230px;overflow:auto}.pick button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:5px;font-size:12px;line-height:1.15;background:#3d2850;border:1px solid #80528e}.pick img{height:56px;width:100%;object-fit:contain;image-rendering:pixelated}#heroes img{height:100px}
 .tok.art{border:0;border-radius:0;background:none!important;box-shadow:none;display:block;aspect-ratio:auto;transform:translate(-50%,-92%)}.tok.art img{display:block;width:100%;position:relative;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 2px 2px #000a)}.tok.art::before{content:"";position:absolute;left:5%;right:5%;bottom:-4px;height:12px;border-radius:50%;border:2px solid var(--ring);background:#0005}.tok.art.sel{outline:0;--ring:var(--accent)!important}.tok.art.sel img{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 3px var(--accent))}.tok.art span{margin-top:8px}.tok.art.down img{filter:grayscale(1) brightness(.5)}
-main{display:flex;flex-direction:column;gap:8px}#worlds button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#70436d}#fate{text-align:center;font:900 28px system-ui;padding:10px;border-radius:10px;background:#fff0c5;color:#71416e}#fate.hell{background:#381b42;color:#ffb1d7}#editor{display:flex;flex-direction:column;gap:7px}#editor button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}#stamps button{font-size:20px;padding:4px 8px}#draw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}#draw.on{pointer-events:auto;touch-action:none;z-index:2500;cursor:crosshair}#fate.loc{background:var(--panel);color:var(--fg)}
+main{display:flex;flex-direction:column;gap:8px}#worlds button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#70436d}#fate{text-align:center;font:900 28px system-ui;padding:10px;border-radius:10px;background:#fff0c5;color:#71416e}#fate.stay{background:#ff7bd0;color:#3a0a3a}#fate.dark{background:#0d0a14;color:#f4ecff}#editor{display:flex;flex-direction:column;gap:7px}#editor button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}#stamps button{font-size:20px;padding:4px 8px}#draw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}#draw.on{pointer-events:auto;touch-action:none;z-index:2500;cursor:crosshair}#fate.loc{background:var(--panel);color:var(--fg)}
 </style>
 <title>Мармеландия — игровой стол</title>
 <meta name="claude:search" content="Виртуальный стол для настольной ролевой игры в мире Мармеландии. Игроки добавляют фишки, двигают их мышью или нажатием на телефоне, бросают кубики и следят за здоровьем.">
@@ -66,7 +66,7 @@ main{display:flex;flex-direction:column;gap:6px}#worlds button[aria-pressed="tru
 <div class="wrap">
 <header><h1>Мармеландия</h1><div id="status" role="status">Подключаемся…</div>
 <div class="row"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button></div></header>
-<main><div id="worlds" class="row" hidden><span>Показать мне:</span><button data-w="town">Город</button><button data-w="heaven">Рай</button><button data-w="hell">Ад</button><button data-w="loc">Локация</button></div>
+<main><div id="worlds" class="row" hidden><span>Показать мне:</span><button data-w="town">Карта</button><button data-w="awake">Пробуждение</button><button data-w="stay">Остаться</button><button data-w="dark">Погасла</button><button data-w="loc">Локация</button></div>
 <div id="editor" hidden>
 <div class="row"><input id="lname" placeholder="Название локации" maxlength="30" aria-label="Название локации"><button id="live"></button></div>
 <div class="row">Фон: <span id="bgs" class="row"></span><button id="upload">Своя картинка</button><input type="file" id="file" accept="image/*" hidden></div>
@@ -78,7 +78,7 @@ main{display:flex;flex-direction:column;gap:6px}#worlds button[aria-pressed="tru
 <section id="invite" hidden><h2>Пригласить игроков</h2><div class="row"><input id="link" readonly aria-label="Ссылка для игроков"><button id="copy">Копировать</button></div></section>
 <section id="card" hidden><h2 id="cname"></h2>
 <div class="row" id="hprow">Здоровье <button id="hm">−1</button><b id="hp"></b><button id="hpl">+1</button></div>
-<div class="row" id="send">Отправить: <button data-to="heaven">В Рай</button><button data-to="hell">В Ад</button><button data-to="town">В город</button></div>
+<div class="row" id="send">Отправить: <button data-to="awake">Проснуться</button><button data-to="stay">Остаться</button><button data-to="dark">Во тьму</button><button data-to="town">На карту</button></div>
 <div class="row"><button id="desel">Снять выбор</button><button id="look">Другой вид</button><button id="del">Убрать фишку</button></div></section>
 <section><h2>Выберите персонажа</h2><div class="row"><input id="who" placeholder="Ваше имя" maxlength="16" aria-label="Ваше имя"></div><div id="heroes" class="pick"></div>
 <p class="hint">Впишите своё имя, потом нажмите на персонажа. У игрока одна фишка, повторный выбор меняет её. Ведущий добавляет новую каждым нажатием.</p></section>
@@ -90,7 +90,7 @@ main{display:flex;flex-direction:column;gap:6px}#worlds button[aria-pressed="tru
 <script src="mqtt.min.js"></script>
 <script src="sprites.js"></script>
 <script>
-const $=id=>document.getElementById(id), board=$('board'), KEY='grimstone';
+const $=id=>document.getElementById(id), board=$('board'), KEY='marmeland';
 let tokens={}, rolls=[], sel=null, db=null, zoom=1, drag=null, armed=null;
 const els={};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -107,7 +107,7 @@ const okId=id=>typeof id==='string'&&/^[a-z0-9]{4,30}$/.test(id);
 function apply(m){
  if(m.op==='token'&&okId(m.id)){if(m.data)tokens[m.id]=m.data;else delete tokens[m.id]}
  if(m.op==='roll'&&m.r){rolls.unshift(m.r);rolls=rolls.slice(0,20)}}
-const topic=k=>'grimstone/'+room+'/'+k;
+const topic=k=>'marmeland/'+room+'/'+k;
 const online=()=>links.some(c=>c.connected);
 function publish(k,m,retain){const text=JSON.stringify(m);for(const c of links)if(c.connected)c.publish(topic(k),text,{retain:!!retain})}
 const sendPic=()=>{if(pic.data)publish('img',pic,true)};
@@ -139,7 +139,7 @@ function buildPickers(){
   img.src=s.v[0][0];img.alt='';b.append(img,s.n);b.onclick=()=>s.g==='h'?chooseHero(k):spawnMob(k);
   $(s.g==='h'?'heroes':s.g==='n'?'npcs':'mobs').append(b)}
  $('spawn').hidden=!isHost}
-const MAPS={town:['map.jpg','Карта Мармеландии'],heaven:['heaven.jpg','Рай'],hell:['hell.jpg','Ад'],loc:['','Локация']};
+const MAPS={town:['map.jpg','Карта Мармеландии'],awake:['awake.jpg','Пробуждение'],stay:['stay.jpg','Всегда хорошо'],dark:['dark.jpg','Мармеландия погасла'],loc:['','Локация']};
 const tile=(base,body,size=200)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000"><defs><pattern id="p" width="${size}" height="${size}" patternUnits="userSpaceOnUse"><rect width="${size}" height="${size}" fill="${base}"/>${body}</pattern></defs><rect width="1400" height="1000" fill="url(#p)"/></svg>`);
 const BG={stone:['Камень',tile('#77736b','<g fill="none" stroke="#4b4842" stroke-width="5"><path d="M0 0H200M0 100H200M60 0V100M160 100V200"/></g><path d="M90 30l20 18-6 22M20 150l30 8" stroke="#5c5850" stroke-width="2" fill="none"/>')],
  wood:['Дом',tile('#8a6038','<g stroke="#4f321a" stroke-width="4" fill="none"><path d="M0 0H200M0 50H200M0 100H200M0 150H200M40 0V50M130 50V100M70 100V150M170 150V200"/></g><path d="M50 25h60M140 75h40M10 125h50M80 175h60" stroke="#a5774a" stroke-width="3"/>')],
@@ -170,13 +170,13 @@ function showWorld(){
  if(w!==shown){shown=w;sel=null;stroke=null;$('view').scrollTo(0,0)}
  if(img.getAttribute('src')!==src)img.src=src;img.alt=title;
  $('editor').hidden=!(isHost&&w==='loc');
- $('live').textContent=scene.live?'Вернуть всех в город':'Показать игрокам';$('live').setAttribute('aria-pressed',scene.live);
+ $('live').textContent=scene.live?'Вернуть всех на карту':'Показать игрокам';$('live').setAttribute('aria-pressed',scene.live);
  if(document.activeElement!==$('lname'))$('lname').value=scene.name;
  for(const b of $('editor').querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===tool);
  for(const b of $('bgs').children)b.setAttribute('aria-pressed',b.dataset.bg===scene.bg);
  $('worlds').hidden=!isHost;
  for(const b of $('worlds').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.w===w);
- const f=$('fate');f.hidden=isHost||w==='town';f.className=w;f.textContent=f.hidden?'':w==='loc'?(scene.name||'Новая локация'):'Вы попали в '+MAPS[w][1]}
+ const f=$('fate');f.hidden=isHost||w==='town';f.className=w;f.textContent=f.hidden?'':w==='loc'?(scene.name||'Новая локация'):(w==='awake'?'Вы проснулись':w==='stay'?'Вы остались. Всегда хорошо':'Мармеландия погасла')}
 function render(){
  showWorld();drawScene();
  for(const id in els) if(!tokens[id]||worldOf(tokens[id])!==shown){els[id].remove();delete els[id]}
@@ -282,7 +282,7 @@ function startHost(){
  try{const s=JSON.parse(localStorage.getItem(KEY));if(s){tokens=s.tokens||{};rolls=s.rolls||[];if(s.scene)scene=s.scene}}catch(e){}
  try{pic=JSON.parse(localStorage.getItem(KEY+'-pic'))||pic}catch(e){}
  try{room=localStorage.getItem(KEY+'-room')}catch(e){}
- if(!room){room='grim'+uid();try{localStorage.setItem(KEY+'-room',room)}catch(e){}}
+ if(!room){room='marm'+uid();try{localStorage.setItem(KEY+'-room',room)}catch(e){}}
  const link=location.href.split(/[?#]/)[0]+'?room='+room;
  $('invite').hidden=false;$('link').value=link;
  $('copy').onclick=()=>{$('link').select();navigator.clipboard?.writeText(link).then(()=>$('copy').textContent='Скопировано',()=>{})};
